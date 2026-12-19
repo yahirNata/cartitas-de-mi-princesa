@@ -74,10 +74,24 @@ h1 span{color:#78a9d7}
 .spark{position:absolute;color:#d8b04a;text-shadow:0 0 6px #fff1b8;opacity:0;animation:destello ease-in-out infinite;user-select:none}
 @keyframes destello{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 
+/* ---------- MISTERIOSA: glitch suave sobre el fondo normal (solo esta carta) ---------- */
+.card.mystery .envelope .heart{font-size:28px;left:0;animation:flota 2.4s ease-in-out infinite,tiembla 3.4s steps(1) infinite}
+@keyframes tiembla{0%,88%,100%{left:0;text-shadow:0 1px #fff}90%{left:-4px;text-shadow:4px 0 #f6a5c4,-4px 0 #8fd3ff}93%{left:4px;text-shadow:-4px 0 #f6a5c4,4px 0 #8fd3ff}96%{left:-2px;text-shadow:2px 0 #f6a5c4,-2px 0 #8fd3ff}}
+.card.mystery h2:before,.card.mystery h2:after{content:attr(data-text);position:absolute;left:0;right:0;top:0;overflow:hidden;clip-path:inset(0 0 100% 0)}
+.card.mystery h2:before{color:#f08db0;animation:gl1 3.1s steps(1) infinite}
+.card.mystery h2:after{color:#7ec8ff;animation:gl2 2.7s steps(1) infinite}
+@keyframes gl1{0%,84%,100%{transform:translate(0);clip-path:inset(0 0 100% 0)}86%{transform:translate(-4px,0);clip-path:inset(8% 0 58% 0)}90%{transform:translate(4px,0);clip-path:inset(58% 0 12% 0)}94%{transform:translate(-2px,0);clip-path:inset(30% 0 40% 0)}}
+@keyframes gl2{0%,78%,100%{transform:translate(0);clip-path:inset(0 0 100% 0)}80%{transform:translate(4px,0);clip-path:inset(45% 0 25% 0)}85%{transform:translate(-4px,0);clip-path:inset(5% 0 70% 0)}92%{transform:translate(3px,0);clip-path:inset(70% 0 5% 0)}}
+.card.mystery .countdown,.card.mystery .number{animation:salto 4.2s steps(1) infinite}
+@keyframes salto{0%,93%,100%{transform:translate(0);opacity:1}94%{transform:translate(-3px,1px);opacity:.7}96%{transform:translate(3px,-1px);opacity:1}98%{transform:translate(-1px,0);opacity:.8}}
+.card:not(.mystery) .glitchdeco{display:none}
+.dig{position:absolute;top:0;font:11px/1.3 "Courier New",monospace;white-space:pre;color:#7aa6d2;animation:lluvia linear infinite;user-select:none}
+@keyframes lluvia{from{transform:translateY(-100%)}to{transform:translateY(125%)}}
+
 .foot{text-align:center;margin:28px auto 0;color:#8aa0b7;font:12px/1.7 Arial,sans-serif}
 .foot .tiny{font-size:18px;color:#8db4dc}
 @media(max-width:560px){main{padding-top:38px}.cards{grid-template-columns:1fr}.card{padding:19px}.card.navidad,.card.nuevo{padding-top:26px}}
-@media(prefers-reduced-motion:reduce){.flake,.spark,.card.nuevo:before,.card.bonus.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.flake,.spark,.dig,.card.nuevo:before,.card.mystery h2:before,.card.mystery h2:after,.card.mystery .countdown,.card.mystery .number,.card.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
 </style>
 </head>
 <body>
@@ -131,6 +145,10 @@ function escapar(texto){
   return String(texto).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
+const columnasDigitos = [];
+const POOL_DIG = "010101012345678901?¿#";
+const textoColumna = () => Array.from({length:22}, () => POOL_DIG[Math.floor(Math.random()*POOL_DIG.length)]).join("\n");
+
 /* Decoración animada (se crea una sola vez, así no se reinicia cada segundo) */
 function crearDeco(tema){
   const deco = document.createElement("div");
@@ -162,6 +180,20 @@ function crearDeco(tema){
       deco.appendChild(s);
     }
   }
+  if(tema === "misteriosa"){
+    deco.classList.add("glitchdeco");
+    for(let i=0;i<12;i++){
+      const d = document.createElement("span");
+      d.className = "dig";
+      d.textContent = textoColumna();
+      d.style.left = (i*8.4+rnd(0,2))+"%";
+      d.style.opacity = rnd(.18,.45);
+      d.style.animationDuration = rnd(5,11)+"s";
+      d.style.animationDelay = (-rnd(0,11))+"s";
+      columnasDigitos.push(d);
+      deco.appendChild(d);
+    }
+  }
   return deco;
 }
 
@@ -170,6 +202,7 @@ const refs = cartas.map((c,i)=>{
   const el = document.createElement("article");
   el.className = "card" + (c.misteriosa ? " bonus" : "") + (c.tema ? " "+c.tema : "");
   if(c.tema) el.appendChild(crearDeco(c.tema));
+  else if(c.misteriosa) el.appendChild(crearDeco("misteriosa"));
   el.insertAdjacentHTML("beforeend", `
     <div class="number"></div>
     <div class="envelope"><span class="heart"></span></div>
@@ -193,7 +226,7 @@ function actualizar(){
     const r = refs[i];
     const restante = tiempoRestante(c.fecha);
     const abierta = !restante;
-    const oculta = c.misteriosa && !abierta;
+    const oculta = !!(c.misteriosa && !abierta);
     const estado = abierta ? "abierta" : (oculta ? "oculta" : "cerrada");
 
     if(estado !== r.estado){
@@ -203,6 +236,7 @@ function actualizar(){
       r.numero.textContent = c.misteriosa && abierta ? "✧ BONUS ✧" : c.numero;
       r.heart.textContent = c.misteriosa ? (oculta ? "?" : "✦") : (c.icono || "♡");
       r.titulo.textContent = oculta ? c.titulo : (c.tituloReal || c.titulo);
+      r.titulo.dataset.text = r.titulo.textContent;
       r.fecha.textContent = oculta ? c.etiqueta : (c.etiquetaReal || c.etiqueta);
       r.tiempo = null;
       if(abierta){
@@ -224,6 +258,26 @@ function actualizar(){
 }
 actualizar();
 setInterval(actualizar,1000);
+
+/* Glitch de la carta misteriosa: textos que se desordenan y números que cambian */
+const POOL_GL = "0123456789#%?¿";
+const revolver = (base,p) => base.split("").map(ch => /[?¿\d#%]/.test(ch) && Math.random()<p ? POOL_GL[Math.floor(Math.random()*POOL_GL.length)] : ch).join("");
+const idxM = cartas.findIndex(c => c.misteriosa);
+if(idxM >= 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const c = cartas[idxM], r = refs[idxM];
+  setInterval(()=>{
+    if(r.estado !== "oculta") return;
+    const t = r.cuenta.querySelector(".time");
+    if(t) t.textContent = revolver("?d ??:??:??", .2);
+    r.fecha.textContent = revolver(c.etiqueta, .12);
+    r.numero.textContent = revolver(c.numero, .12);
+    const tt = revolver(c.titulo, .14);
+    r.titulo.textContent = tt; r.titulo.dataset.text = tt;
+    for(let k=0;k<3;k++){
+      columnasDigitos[Math.floor(Math.random()*columnasDigitos.length)].textContent = textoColumna();
+    }
+  }, 140);
+}
 </script>
 </body>
 </html>
