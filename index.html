@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#eaf4ff">
-<title>Una sorpresa para vos 💙</title>
+<title>Una sorpresa para ti 💙</title>
 <style>
 :root{--ink:#234568;--muted:#7188a2;--blue:#6d9fd0;--pale:#eaf4ff;--line:#d9e8f7;--deep:#315f8c}
 *{box-sizing:border-box}
@@ -18,8 +18,10 @@ h1 span{color:#78a9d7}
 .intro{text-align:center;max-width:480px;margin:0 auto;color:#69819b;font:15px/1.7 Arial,sans-serif}
 .ornament{text-align:center;color:#91b6dc;font-size:22px;letter-spacing:12px;margin:22px 0 28px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.card{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:20px;padding:23px 18px 20px;text-align:center;box-shadow:0 12px 35px rgba(74,119,163,.08);backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s}
+.card{position:relative;overflow:hidden;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:20px;padding:23px 18px 20px;text-align:center;box-shadow:0 12px 35px rgba(74,119,163,.08);backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(74,119,163,.13)}
+.card>*{position:relative;z-index:2}
+.card>.deco{position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden}
 .number{font:11px Arial,sans-serif;letter-spacing:.18em;color:#8aa6c2}
 .envelope{width:82px;height:62px;margin:18px auto 15px;position:relative;background:#dcecff;border:1px solid #b8d2ec;border-radius:7px;display:grid;place-items:center;overflow:hidden}
 .envelope:before,.envelope:after{content:"";position:absolute;bottom:-1px;width:58px;height:58px;background:#eaf4ff;border:1px solid #b8d2ec;transform:rotate(45deg)}
@@ -35,37 +37,85 @@ h1 span{color:#78a9d7}
 .card.unlocked{border-color:#b7d4ef;background:rgba(255,255,255,.92)}
 .card.unlocked .envelope{background:#cfe5fa}
 .card.bonus{background:linear-gradient(145deg,#fff,#f0f7ff);border-style:dashed}
+.card.bonus.mystery .envelope .heart{animation:flota 2.4s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.adorno{font:14px Arial,sans-serif;letter-spacing:.5em;margin-top:8px;padding-left:.5em}
+
+/* ---------- NAVIDAD: nieve y detalles navideños ---------- */
+.card.navidad{background:linear-gradient(170deg,#ffffff 0%,#f3f9ff 55%,#e6f1fc 100%);border-color:#c7dcef;padding-top:30px}
+.card.navidad:before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(135deg,#c9514f 0 10px,#fff 10px 20px)}
+.card.navidad:after{content:"";position:absolute;z-index:1;left:-10%;right:-10%;bottom:-26px;height:60px;background:#fff;border-radius:50% 50% 0 0;box-shadow:0 -4px 14px rgba(120,160,205,.18)}
+.card.navidad .envelope{background:#fdeeee;border-color:#e3b9b9}
+.card.navidad .envelope:before,.card.navidad .envelope:after{background:#fff6f6;border-color:#e3b9b9}
+.card.navidad .envelope .heart{font-size:26px;text-shadow:none}
+.card.navidad .number{color:#b86a6a}
+.card.navidad .time{color:#9b3b3b}
+.card.navidad .adorno{color:#4f8a62}
+.card.navidad .action{background:#fbe3e1;color:#9b3b3b}
+.card.navidad .action:hover{background:#f6cfcc}
+.card.navidad.unlocked{border-color:#dba9a9;box-shadow:0 14px 38px rgba(201,81,79,.16)}
+.flake{position:absolute;top:-20px;color:#a9c9e8;animation:nieve linear infinite;will-change:transform;user-select:none}
+@keyframes nieve{0%{transform:translate(0,-20px) rotate(0deg)}50%{transform:translate(calc(var(--dx)*-1),180px) rotate(120deg)}100%{transform:translate(var(--dx),400px) rotate(240deg)}}
+
+/* ---------- AÑO NUEVO: destellos dorados ---------- */
+.card.nuevo{background:linear-gradient(160deg,#fffdf6 0%,#fdf6e3 60%,#f5ecd0 100%);border-color:#ead9a6;padding-top:30px}
+.card.nuevo:before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#e8cf86,#fff3c4,#d9b45a,#fff3c4,#e8cf86);background-size:200% 100%;animation:brillo 4s linear infinite}
+@keyframes brillo{to{background-position:200% 0}}
+.card.nuevo .envelope{background:#fbf0cf;border-color:#e2cb86}
+.card.nuevo .envelope:before,.card.nuevo .envelope:after{background:#fffaea;border-color:#e2cb86}
+.card.nuevo .envelope .heart{color:#c99a2e;text-shadow:0 0 8px #fff3c4;font-size:26px}
+.card.nuevo .number{color:#b99a4e}
+.card.nuevo .date{color:#a58c55}
+.card.nuevo .time{color:#8a6a1c}
+.card.nuevo .adorno{color:#d2a940}
+.card.nuevo .action{background:#f9ecc2;color:#7d5f14}
+.card.nuevo .action:hover{background:#f3dfa2}
+.card.nuevo.unlocked{border-color:#dcc27a;box-shadow:0 14px 38px rgba(201,154,46,.2)}
+.spark{position:absolute;color:#d8b04a;text-shadow:0 0 6px #fff1b8;opacity:0;animation:destello ease-in-out infinite;user-select:none}
+@keyframes destello{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
 .foot{text-align:center;margin:28px auto 0;color:#8aa0b7;font:12px/1.7 Arial,sans-serif}
 .foot .tiny{font-size:18px;color:#8db4dc}
-@media(max-width:560px){main{padding-top:38px}.cards{grid-template-columns:1fr}.card{padding:19px}}
+@media(max-width:560px){main{padding-top:38px}.cards{grid-template-columns:1fr}.card{padding:19px}.card.navidad,.card.nuevo{padding-top:26px}}
+@media(prefers-reduced-motion:reduce){.flake,.spark,.card.nuevo:before,.card.bonus.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
 </style>
 </head>
 <body>
 <main>
-  <div class="topline">Un pequeño detalle para alguien especial</div>
-  <h1>Para vos, <span>con amor</span></h1>
-  <p class="intro">Hay cosas que no quiero entregarte todas de una vez.<br>Preparé cuatro sobres, y cada uno tiene su propio momento. 💙</p>
+  <div class="topline">Una pequeña idea que se me ocurrió para ti</div>
+  <h1>Para ti, <span>mi muñequita</span></h1>
+  <p class="intro">Sé que hay algunas cosas en las que me he atrasado, pero aquí están, en ningún momento las he olvidado. 💙</p>
   <div class="ornament">✧ ♡ ✧</div>
   <section class="cards" id="cards" aria-label="Cartas sorpresa"></section>
-  <p class="foot"><span class="tiny">♡</span><br>Hecho con mucho cariño, solo para vos.</p>
+  <p class="foot"><span class="tiny">♡</span><br>Para el amorcito de mi vida, mi cachetona hermosa</p>
 </main>
 <script>
 /* ==========================================================
    PERSONALIZÁ ESTA PARTE:
-   - Cambiá títulos y fechas si querés.
+   - "numero" es el texto chiquito arriba de cada sobre.
+   - La carta misteriosa muestra signos de pregunta hasta que
+     llegue su fecha. Al abrirse se revela con "tituloReal" y
+     "etiquetaReal".
+   - "tema" ("navidad" o "nuevo") activa el diseño especial.
    - Para cambiar una carta, reemplazá su PDF en la carpeta
      "cartas", conservando exactamente el nombre del archivo.
    Horario: Costa Rica (UTC-6).
    ========================================================== */
 const cartas = [
-  {titulo:"La primera carta", fecha:"2026-12-19T00:02:00-06:00", etiqueta:"19 DE DICIEMBRE", archivo:"cartas/carta-1.pdf"},
-  {titulo:"La segunda carta", fecha:"2026-12-20T00:02:00-06:00", etiqueta:"20 DE DICIEMBRE", archivo:"cartas/carta-2.pdf"},
-  {titulo:"La tercera carta", fecha:"2026-12-21T00:02:00-06:00", etiqueta:"21 DE DICIEMBRE", archivo:"cartas/carta-3.pdf"},
-  {titulo:"Una sorpresa extra", fecha:"2026-12-22T00:02:00-06:00", etiqueta:"22 DE DICIEMBRE · BONUS", archivo:"cartas/bonus.pdf"}
+  {numero:"21/10", titulo:"La primera carta", fecha:"2026-12-19T00:02:00-06:00", etiqueta:"19 DE DICIEMBRE", archivo:"cartas/carta-1-m4v8q.pdf"},
+  {numero:"21/11", titulo:"La segunda carta", fecha:"2026-12-20T00:02:00-06:00", etiqueta:"20 DE DICIEMBRE", archivo:"cartas/carta-2-t9k3x.pdf"},
+  {numero:"21/12", titulo:"La tercera carta", fecha:"2026-12-21T00:02:00-06:00", etiqueta:"21 DE DICIEMBRE", archivo:"cartas/carta-3-h7w2p.pdf"},
+  {numero:"? ? ?", titulo:"¿?¿?¿?", fecha:"2026-12-23T00:02:00-06:00", etiqueta:"?? DE ????????",
+   misteriosa:true, tituloReal:"Una sorpresa extra", etiquetaReal:"23 DE DICIEMBRE · BONUS", archivo:"cartas/bonus-r5n6d.pdf"},
+  {numero:"25/12", titulo:"La carta de Navidad", fecha:"2026-12-25T00:02:00-06:00", etiqueta:"25 DE DICIEMBRE · NAVIDAD",
+   tema:"navidad", icono:"🎄", adorno:"🎄 ❄ 🎁 ❄ 🎄", archivo:"cartas/carta-4-c8j1z.pdf"},
+  {numero:"01/01", titulo:"La carta de Año Nuevo", fecha:"2027-01-01T00:02:00-06:00", etiqueta:"1 DE ENERO · AÑO NUEVO",
+   tema:"nuevo", icono:"✦", adorno:"✧ ✦ ✧ ✦ ✧", archivo:"cartas/carta-5-y3b7f.pdf"}
 ];
 
 const contenedor = document.getElementById("cards");
 const dos = n => String(n).padStart(2,"0");
+const rnd = (a,b) => a + Math.random()*(b-a);
 
 function tiempoRestante(fecha){
   const ms = new Date(fecha).getTime() - Date.now();
@@ -80,31 +130,100 @@ function tiempoRestante(fecha){
 function escapar(texto){
   return String(texto).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function dibujar(){
-  contenedor.innerHTML = "";
+
+/* Decoración animada (se crea una sola vez, así no se reinicia cada segundo) */
+function crearDeco(tema){
+  const deco = document.createElement("div");
+  deco.className = "deco";
+  if(tema === "navidad"){
+    for(let i=0;i<18;i++){
+      const f = document.createElement("span");
+      f.className = "flake";
+      f.textContent = i%3===0 ? "•" : "❄";
+      f.style.left = rnd(0,96)+"%";
+      f.style.fontSize = rnd(8,17)+"px";
+      f.style.opacity = rnd(.45,.95);
+      f.style.animationDuration = rnd(7,14)+"s";
+      f.style.animationDelay = (-rnd(0,14))+"s";
+      f.style.setProperty("--dx", rnd(-24,24)+"px");
+      deco.appendChild(f);
+    }
+  }
+  if(tema === "nuevo"){
+    for(let i=0;i<16;i++){
+      const s = document.createElement("span");
+      s.className = "spark";
+      s.textContent = i%2 ? "✦" : "✧";
+      s.style.left = rnd(2,94)+"%";
+      s.style.top = rnd(4,90)+"%";
+      s.style.fontSize = rnd(9,20)+"px";
+      s.style.animationDuration = rnd(2.2,4.5)+"s";
+      s.style.animationDelay = (-rnd(0,4.5))+"s";
+      deco.appendChild(s);
+    }
+  }
+  return deco;
+}
+
+/* Se construyen las tarjetas una sola vez */
+const refs = cartas.map((c,i)=>{
+  const el = document.createElement("article");
+  el.className = "card" + (c.misteriosa ? " bonus" : "") + (c.tema ? " "+c.tema : "");
+  if(c.tema) el.appendChild(crearDeco(c.tema));
+  el.insertAdjacentHTML("beforeend", `
+    <div class="number"></div>
+    <div class="envelope"><span class="heart"></span></div>
+    <h2></h2>
+    <div class="date"></div>
+    ${c.adorno ? `<div class="adorno">${escapar(c.adorno)}</div>` : ""}
+    <div class="countdown"></div>
+    <div class="boton"></div>`);
+  contenedor.appendChild(el);
+  return {
+    el, estado:null,
+    numero:el.querySelector(".number"), heart:el.querySelector(".heart"),
+    titulo:el.querySelector("h2"), fecha:el.querySelector(".date"),
+    cuenta:el.querySelector(".countdown"), boton:el.querySelector(".boton"), tiempo:null
+  };
+});
+
+/* Cada segundo solo se actualiza lo que cambia */
+function actualizar(){
   cartas.forEach((c,i)=>{
+    const r = refs[i];
     const restante = tiempoRestante(c.fecha);
-    const desbloqueada = !restante;
-    const tarjeta = document.createElement("article");
-    tarjeta.className = "card" + (desbloqueada ? " unlocked" : "") + (i===3 ? " bonus" : "");
-    const reloj = desbloqueada
-      ? '<span>Este sobre ya está listo para vos</span>'
-      : `<span>Se abre en</span><span class="time">${restante.dias}d ${dos(restante.horas)}:${dos(restante.minutos)}:${dos(restante.segundos)}</span>`;
-    const boton = desbloqueada
-      ? `<a class="action" href="${escapar(c.archivo)}" download>Descargar mi carta 💌</a>`
-      : '<span class="action disabled">Cerrado por ahora 🔒</span>';
-    tarjeta.innerHTML = `
-      <div class="number">${i===3 ? "✧ BONUS ✧" : "SOBRE 0"+(i+1)}</div>
-      <div class="envelope"><span class="heart">${i===3 ? "✦" : "♡"}</span></div>
-      <h2>${escapar(c.titulo)}</h2>
-      <div class="date">${escapar(c.etiqueta)}</div>
-      <div class="countdown">${reloj}</div>
-      ${boton}`;
-    contenedor.appendChild(tarjeta);
+    const abierta = !restante;
+    const oculta = c.misteriosa && !abierta;
+    const estado = abierta ? "abierta" : (oculta ? "oculta" : "cerrada");
+
+    if(estado !== r.estado){
+      r.estado = estado;
+      r.el.classList.toggle("unlocked", abierta);
+      r.el.classList.toggle("mystery", oculta);
+      r.numero.textContent = c.misteriosa && abierta ? "✧ BONUS ✧" : c.numero;
+      r.heart.textContent = c.misteriosa ? (oculta ? "?" : "✦") : (c.icono || "♡");
+      r.titulo.textContent = oculta ? c.titulo : (c.tituloReal || c.titulo);
+      r.fecha.textContent = oculta ? c.etiqueta : (c.etiquetaReal || c.etiqueta);
+      r.tiempo = null;
+      if(abierta){
+        r.cuenta.innerHTML = '<span>Este sobre ya está listo para ti</span>';
+        r.boton.innerHTML = `<a class="action" href="${escapar(c.archivo)}" download>Descargar mi carta 💌</a>`;
+      }else if(oculta){
+        r.cuenta.innerHTML = '<span>Se abre en</span><span class="time">?d ??:??:??</span>';
+        r.boton.innerHTML = '<span class="action disabled">¿Qué será? 🔒</span>';
+      }else{
+        r.cuenta.innerHTML = '<span>Se abre en</span><span class="time"></span>';
+        r.tiempo = r.cuenta.querySelector(".time");
+        r.boton.innerHTML = '<span class="action disabled">Cerrado por ahora 🔒</span>';
+      }
+    }
+    if(r.tiempo && restante){
+      r.tiempo.textContent = `${restante.dias}d ${dos(restante.horas)}:${dos(restante.minutos)}:${dos(restante.segundos)}`;
+    }
   });
 }
-dibujar();
-setInterval(dibujar,1000);
+actualizar();
+setInterval(actualizar,1000);
 </script>
 </body>
 </html>
