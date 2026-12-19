@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf4ff">
+<title>Una sorpresa para vos 💙</title>
+<style>
+:root{--ink:#234568;--muted:#7188a2;--blue:#6d9fd0;--pale:#eaf4ff;--line:#d9e8f7;--deep:#315f8c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 12% 10%,#fff 0,transparent 28%),radial-gradient(circle at 88% 30%,#dcecff 0,transparent 30%),linear-gradient(145deg,#f7fbff,#eaf4ff 55%,#f8fbff);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:220px;height:220px;border:1px solid #c9def2;border-radius:50%;opacity:.35;pointer-events:none}
+body:before{top:-100px;right:-70px}body:after{bottom:-120px;left:-80px}
+main{width:min(760px,92%);margin:0 auto;padding:54px 0 70px;position:relative}
+.topline{text-align:center;letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#7898b8}
+h1{text-align:center;font-size:clamp(36px,8vw,58px);font-weight:normal;line-height:1.05;margin:18px 0 12px;color:#234568}
+h1 span{color:#78a9d7}
+.intro{text-align:center;max-width:480px;margin:0 auto;color:#69819b;font:15px/1.7 Arial,sans-serif}
+.ornament{text-align:center;color:#91b6dc;font-size:22px;letter-spacing:12px;margin:22px 0 28px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:20px;padding:23px 18px 20px;text-align:center;box-shadow:0 12px 35px rgba(74,119,163,.08);backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(74,119,163,.13)}
+.number{font:11px Arial,sans-serif;letter-spacing:.18em;color:#8aa6c2}
+.envelope{width:82px;height:62px;margin:18px auto 15px;position:relative;background:#dcecff;border:1px solid #b8d2ec;border-radius:7px;display:grid;place-items:center;overflow:hidden}
+.envelope:before,.envelope:after{content:"";position:absolute;bottom:-1px;width:58px;height:58px;background:#eaf4ff;border:1px solid #b8d2ec;transform:rotate(45deg)}
+.envelope:before{left:-30px}.envelope:after{right:-30px}
+.envelope .heart{position:relative;z-index:2;font:24px Arial;color:#6e9fcf;text-shadow:0 1px #fff}
+.card h2{font-size:21px;font-weight:normal;margin:8px 0 7px}
+.date{font:12px Arial,sans-serif;color:#8298b0;letter-spacing:.05em}
+.countdown{margin:18px 0 14px;font:13px Arial,sans-serif;color:#53789e;min-height:34px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
+.time{font-weight:bold;font-size:18px;color:#315f8c;font-variant-numeric:tabular-nums}
+.action{display:inline-block;text-decoration:none;border:0;border-radius:999px;padding:11px 18px;background:#dcecff;color:#315f8c;font:13px Arial,sans-serif;cursor:pointer;transition:.2s}
+.action:hover{background:#c8e0f8}
+.action.disabled{opacity:.65;cursor:not-allowed}
+.card.unlocked{border-color:#b7d4ef;background:rgba(255,255,255,.92)}
+.card.unlocked .envelope{background:#cfe5fa}
+.card.bonus{background:linear-gradient(145deg,#fff,#f0f7ff);border-style:dashed}
+.foot{text-align:center;margin:28px auto 0;color:#8aa0b7;font:12px/1.7 Arial,sans-serif}
+.foot .tiny{font-size:18px;color:#8db4dc}
+@media(max-width:560px){main{padding-top:38px}.cards{grid-template-columns:1fr}.card{padding:19px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topline">Un pequeño detalle para alguien especial</div>
+  <h1>Para vos, <span>con amor</span></h1>
+  <p class="intro">Hay cosas que no quiero entregarte todas de una vez.<br>Preparé cuatro sobres, y cada uno tiene su propio momento. 💙</p>
+  <div class="ornament">✧ ♡ ✧</div>
+  <section class="cards" id="cards" aria-label="Cartas sorpresa"></section>
+  <p class="foot"><span class="tiny">♡</span><br>Hecho con mucho cariño, solo para vos.</p>
+</main>
+<script>
+/* ==========================================================
+   PERSONALIZÁ ESTA PARTE:
+   - Cambiá títulos y fechas si querés.
+   - Para cambiar una carta, reemplazá su PDF en la carpeta
+     "cartas", conservando exactamente el nombre del archivo.
+   Horario: Costa Rica (UTC-6).
+   ========================================================== */
+const cartas = [
+  {titulo:"La primera carta", fecha:"2026-12-19T00:02:00-06:00", etiqueta:"19 DE DICIEMBRE", archivo:"cartas/carta-1.pdf"},
+  {titulo:"La segunda carta", fecha:"2026-12-20T00:02:00-06:00", etiqueta:"20 DE DICIEMBRE", archivo:"cartas/carta-2.pdf"},
+  {titulo:"La tercera carta", fecha:"2026-12-21T00:02:00-06:00", etiqueta:"21 DE DICIEMBRE", archivo:"cartas/carta-3.pdf"},
+  {titulo:"Una sorpresa extra", fecha:"2026-12-22T00:02:00-06:00", etiqueta:"22 DE DICIEMBRE · BONUS", archivo:"cartas/bonus.pdf"}
+];
+
+const contenedor = document.getElementById("cards");
+const dos = n => String(n).padStart(2,"0");
+
+function tiempoRestante(fecha){
+  const ms = new Date(fecha).getTime() - Date.now();
+  if(ms <= 0) return null;
+  return {
+    dias:Math.floor(ms/86400000),
+    horas:Math.floor(ms%86400000/3600000),
+    minutos:Math.floor(ms%3600000/60000),
+    segundos:Math.floor(ms%60000/1000)
+  };
+}
+function escapar(texto){
+  return String(texto).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function dibujar(){
+  contenedor.innerHTML = "";
+  cartas.forEach((c,i)=>{
+    const restante = tiempoRestante(c.fecha);
+    const desbloqueada = !restante;
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "card" + (desbloqueada ? " unlocked" : "") + (i===3 ? " bonus" : "");
+    const reloj = desbloqueada
+      ? '<span>Este sobre ya está listo para vos</span>'
+      : `<span>Se abre en</span><span class="time">${restante.dias}d ${dos(restante.horas)}:${dos(restante.minutos)}:${dos(restante.segundos)}</span>`;
+    const boton = desbloqueada
+      ? `<a class="action" href="${escapar(c.archivo)}" download>Descargar mi carta 💌</a>`
+      : '<span class="action disabled">Cerrado por ahora 🔒</span>';
+    tarjeta.innerHTML = `
+      <div class="number">${i===3 ? "✧ BONUS ✧" : "SOBRE 0"+(i+1)}</div>
+      <div class="envelope"><span class="heart">${i===3 ? "✦" : "♡"}</span></div>
+      <h2>${escapar(c.titulo)}</h2>
+      <div class="date">${escapar(c.etiqueta)}</div>
+      <div class="countdown">${reloj}</div>
+      ${boton}`;
+    contenedor.appendChild(tarjeta);
+  });
+}
+dibujar();
+setInterval(dibujar,1000);
+</script>
+</body>
+</html>
