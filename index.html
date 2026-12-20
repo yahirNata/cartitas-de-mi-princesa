@@ -9,9 +9,9 @@
 :root{--ink:#234568;--muted:#7188a2;--blue:#6d9fd0;--pale:#eaf4ff;--line:#d9e8f7;--deep:#315f8c}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 12% 10%,#fff 0,transparent 28%),radial-gradient(circle at 88% 30%,#dcecff 0,transparent 30%),linear-gradient(145deg,#f7fbff,#eaf4ff 55%,#f8fbff);overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;width:220px;height:220px;border:1px solid #c9def2;border-radius:50%;opacity:.35;pointer-events:none}
+body:before,body:after{content:"";position:fixed;width:220px;height:220px;border:1px solid #c9def2;border-radius:50%;opacity:.35;pointer-events:none;z-index:0}
 body:before{top:-100px;right:-70px}body:after{bottom:-120px;left:-80px}
-main{width:min(760px,92%);margin:0 auto;padding:54px 0 70px;position:relative}
+main{width:min(760px,92%);margin:0 auto;padding:54px 0 70px;position:relative;z-index:1}
 .topline{text-align:center;letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#7898b8}
 h1{text-align:center;font-size:clamp(36px,8vw,58px);font-weight:normal;line-height:1.05;margin:18px 0 12px;color:#234568}
 h1 span{color:#78a9d7}
