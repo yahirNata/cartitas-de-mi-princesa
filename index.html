@@ -117,6 +117,24 @@ h1 span{color:#78a9d7}
 .fugaz{position:absolute;width:64px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:fugaz 8s linear infinite}
 @keyframes fugaz{0%{transform:translate(0,0) rotate(-30deg);opacity:0}3%{opacity:1}12%{transform:translate(-130px,76px) rotate(-30deg);opacity:0}100%{transform:translate(-130px,76px) rotate(-30deg);opacity:0}}
 
+/* ---------- CARTA 3: crayones y garabatos ---------- */
+.card.crayon{background:#fdfbf6;border:2px dashed #f2a0bd;border-radius:24px 20px 26px 18px / 20px 26px 18px 24px;box-shadow:0 12px 32px rgba(229,106,149,.12);padding-top:32px}
+.card.crayon:before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:11px;background:linear-gradient(90deg,rgba(120,150,220,.55) 50%,transparent 50%),linear-gradient(rgba(120,150,220,.55) 50%,transparent 50%);background-size:12px 12px;background-color:#fff}
+.card.crayon .envelope{background:#fde7ee;border-color:#f0b4c7}
+.card.crayon .envelope:before,.card.crayon .envelope:after{background:#fff5f8;border-color:#f0b4c7}
+.card.crayon .envelope .heart{font-size:26px;text-shadow:none}
+.card.crayon h2{color:#4a4350}
+.card.crayon .number{color:#d9779a}
+.card.crayon .date{color:#a8929b}
+.card.crayon .countdown{color:#8e7a86}
+.card.crayon .time{color:#c25b82}
+.card.crayon .adorno{color:#e56a95}
+.card.crayon .action{background:#fbdbe6;color:#a8456a}
+.card.crayon .action:hover{background:#f6c5d6}
+.card.crayon.unlocked{border-color:#ea86ac;box-shadow:0 14px 36px rgba(229,106,149,.22)}
+.garabato{position:absolute;animation:garabato ease-in-out infinite;user-select:none}
+@keyframes garabato{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-8px) rotate(8deg)}}
+
 /* ---------- MISTERIOSA: glitch suave sobre el fondo normal (solo esta carta) ---------- */
 .card.mystery .envelope .heart{font-size:28px;left:0;animation:flota 2.4s ease-in-out infinite,tiembla 3.4s steps(1) infinite}
 @keyframes tiembla{0%,88%,100%{left:0;text-shadow:0 1px #fff}90%{left:-4px;text-shadow:4px 0 #f6a5c4,-4px 0 #8fd3ff}93%{left:4px;text-shadow:-4px 0 #f6a5c4,4px 0 #8fd3ff}96%{left:-2px;text-shadow:2px 0 #f6a5c4,-2px 0 #8fd3ff}}
@@ -134,7 +152,7 @@ h1 span{color:#78a9d7}
 .foot{text-align:center;margin:28px auto 0;color:#8aa0b7;font:12px/1.7 Arial,sans-serif}
 .foot .tiny{font-size:18px;color:#8db4dc}
 @media(max-width:560px){main{padding-top:38px}.cards{grid-template-columns:1fr}.card{padding:19px}.card.navidad,.card.nuevo{padding-top:26px}}
-@media(prefers-reduced-motion:reduce){.flake,.spark,.petalo,.shuriken,.lunita,.estrella,.fugaz,.dig,.card.nuevo:before,.card.mystery h2:before,.card.mystery h2:after,.card.mystery .countdown,.card.mystery .number,.card.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.flake,.spark,.garabato,.petalo,.shuriken,.lunita,.estrella,.fugaz,.dig,.card.nuevo:before,.card.mystery h2:before,.card.mystery h2:after,.card.mystery .countdown,.card.mystery .number,.card.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
 </style>
 </head>
 <body>
@@ -153,7 +171,7 @@ h1 span{color:#78a9d7}
    - La carta misteriosa muestra signos de pregunta hasta que
      llegue su fecha. Al abrirse se revela con "tituloReal" y
      "etiquetaReal".
-   - "tema" ("ninja", "luna", "navidad" o "nuevo") activa el diseño especial.
+   - "tema" ("ninja", "luna", "crayon", "navidad" o "nuevo") activa el diseño especial.
    - Para cambiar una carta, reemplazá su PDF en la carpeta
      "cartas", conservando exactamente el nombre del archivo.
    Horario: Costa Rica (UTC-6).
@@ -161,7 +179,7 @@ h1 span{color:#78a9d7}
 const cartas = [
   {numero:"21/10", titulo:"La primera carta", fecha:"2026-12-19T00:02:00-06:00", etiqueta:"19 DE DICIEMBRE", tema:"ninja", icono:"🥷", adorno:"🌸 ⛩️ 🌸", archivo:"cartas/carta-1-m4v8q.pdf"},
   {numero:"21/11", titulo:"La segunda carta", fecha:"2026-12-20T00:02:00-06:00", etiqueta:"20 DE DICIEMBRE", tema:"luna", icono:"🌙", adorno:"✧ 🌙 ✧", archivo:"cartas/carta-2-t9k3x.pdf"},
-  {numero:"21/12", titulo:"La tercera carta", fecha:"2026-12-21T00:02:00-06:00", etiqueta:"21 DE DICIEMBRE", archivo:"cartas/carta-3-h7w2p.pdf"},
+  {numero:"21/12", titulo:"La tercera carta", fecha:"2026-12-21T00:02:00-06:00", etiqueta:"21 DE DICIEMBRE", tema:"crayon", icono:"🦦", adorno:"🐭 ♡ 🦦", archivo:"cartas/carta-3-h7w2p.pdf"},
   {numero:"? ? ?", titulo:"¿?¿?¿?", fecha:"2026-12-23T00:02:00-06:00", etiqueta:"?? DE ????????",
    misteriosa:true, tituloReal:"Una sorpresa extra", etiquetaReal:"23 DE DICIEMBRE · BONUS", archivo:"cartas/bonus-r5n6d.pdf"},
   {numero:"25/12", titulo:"La carta de Navidad", fecha:"2026-12-25T00:02:00-06:00", etiqueta:"25 DE DICIEMBRE · NAVIDAD",
@@ -221,6 +239,23 @@ function crearDeco(tema){
       s.style.animationDuration = rnd(2.2,4.5)+"s";
       s.style.animationDelay = (-rnd(0,4.5))+"s";
       deco.appendChild(s);
+    }
+  }
+  if(tema === "crayon"){
+    const tipos = [["★","#f5d76e"],["♡","#e56a95"],["❄","#8fc3ee"],["☆","#6b6470"],["✦","#f5d76e"],["♡","#f2a0bd"]];
+    for(let i=0;i<14;i++){
+      const [ch,col] = tipos[i%tipos.length];
+      const g = document.createElement("span");
+      g.className = "garabato";
+      g.textContent = ch;
+      g.style.color = col;
+      g.style.left = rnd(3,92)+"%";
+      g.style.top = rnd(8,90)+"%";
+      g.style.fontSize = rnd(12,22)+"px";
+      g.style.opacity = rnd(.5,.9);
+      g.style.animationDuration = rnd(3,6)+"s";
+      g.style.animationDelay = (-rnd(0,6))+"s";
+      deco.appendChild(g);
     }
   }
   if(tema === "ninja"){
