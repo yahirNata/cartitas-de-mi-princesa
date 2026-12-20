@@ -74,6 +74,49 @@ h1 span{color:#78a9d7}
 .spark{position:absolute;color:#d8b04a;text-shadow:0 0 6px #fff1b8;opacity:0;animation:destello ease-in-out infinite;user-select:none}
 @keyframes destello{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 
+/* ---------- CARTA 1: ninja (Pucca y Garu) ---------- */
+.card.ninja{background:linear-gradient(165deg,#fff8f2 0%,#fdebe1 60%,#f9dccf 100%);border-color:#e6bcae;padding-top:30px}
+.card.ninja:before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#241719 0 62%,#c9514f 62% 100%)}
+.card.ninja .envelope{background:#f8d9cf;border-color:#d9a095}
+.card.ninja .envelope:before,.card.ninja .envelope:after{background:#fff1ea;border-color:#d9a095}
+.card.ninja .envelope .heart{font-size:26px;text-shadow:none}
+.card.ninja .number{color:#a8433f}
+.card.ninja .date{color:#a2766c}
+.card.ninja .time{color:#8c2f2b}
+.card.ninja .adorno{color:#c9514f}
+.card.ninja .action{background:#f7d3cb;color:#8c2f2b}
+.card.ninja .action:hover{background:#f1bfb4}
+.card.ninja.unlocked{border-color:#d9958a;box-shadow:0 14px 38px rgba(201,81,79,.18)}
+.petalo{position:absolute;top:-16px;border-radius:100% 0 100% 0;animation:petalo linear infinite;will-change:transform;opacity:.85}
+@keyframes petalo{0%{transform:translate(0,-16px) rotate(0deg)}50%{transform:translate(calc(var(--dx)*-1),170px) rotate(160deg)}100%{transform:translate(var(--dx),380px) rotate(330deg)}}
+.shuriken{position:absolute;background:#2a1d20;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:gira 9s linear infinite;opacity:.9}
+.shuriken:after{content:"";position:absolute;left:50%;top:50%;width:22%;height:22%;margin:-11% 0 0 -11%;border-radius:50%;background:#fde9df}
+@keyframes gira{to{transform:rotate(360deg)}}
+.solrojo{position:absolute;left:-34px;bottom:-46px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(201,81,79,.22),rgba(201,81,79,.1) 60%,transparent 72%)}
+
+/* ---------- CARTA 2: luna y estrellas ---------- */
+.card.luna{background:linear-gradient(165deg,#0f1b3a 0%,#18294f 55%,#22386a 100%);border-color:#3a5694;box-shadow:0 12px 38px rgba(20,40,100,.35);padding-top:30px}
+.card.luna:before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#6f8fd6,#f4efd0,#6f8fd6)}
+.card.luna .number{color:#9fb6e0}
+.card.luna h2{color:#eef3ff}
+.card.luna .date{color:#a9bde3}
+.card.luna .countdown{color:#b9c9ea}
+.card.luna .time{color:#f4efd0;text-shadow:0 0 8px rgba(244,239,208,.35)}
+.card.luna .envelope{background:#203768;border-color:#4a6bb0}
+.card.luna .envelope:before,.card.luna .envelope:after{background:#2b457f;border-color:#4a6bb0}
+.card.luna .envelope .heart{font-size:26px;text-shadow:none}
+.card.luna .adorno{color:#d6e0f7}
+.card.luna .action{background:#2c4880;color:#e1ebff}
+.card.luna .action:hover{background:#3a5a9c}
+.card.luna.unlocked{border-color:#7f9be0;box-shadow:0 14px 40px rgba(90,130,230,.32)}
+.card.luna .foot-fix{display:none}
+.lunita{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffdf0 0,#f4ecc6 55%,#d9cf9f 100%);box-shadow:0 0 22px rgba(255,247,200,.55);animation:resplandor 4.5s ease-in-out infinite}
+.lunita:before{content:"";position:absolute;left:22%;top:50%;width:20%;height:20%;border-radius:50%;background:rgba(150,140,100,.28);box-shadow:14px -12px 0 -1px rgba(150,140,100,.22),12px 10px 0 -2px rgba(150,140,100,.2)}
+@keyframes resplandor{0%,100%{box-shadow:0 0 18px rgba(255,247,200,.4)}50%{box-shadow:0 0 30px rgba(255,247,200,.75)}}
+.estrella{position:absolute;color:#fff;text-shadow:0 0 6px #bcd2ff;opacity:0;animation:destello ease-in-out infinite;user-select:none}
+.fugaz{position:absolute;width:64px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:fugaz 8s linear infinite}
+@keyframes fugaz{0%{transform:translate(0,0) rotate(-30deg);opacity:0}3%{opacity:1}12%{transform:translate(-130px,76px) rotate(-30deg);opacity:0}100%{transform:translate(-130px,76px) rotate(-30deg);opacity:0}}
+
 /* ---------- MISTERIOSA: glitch suave sobre el fondo normal (solo esta carta) ---------- */
 .card.mystery .envelope .heart{font-size:28px;left:0;animation:flota 2.4s ease-in-out infinite,tiembla 3.4s steps(1) infinite}
 @keyframes tiembla{0%,88%,100%{left:0;text-shadow:0 1px #fff}90%{left:-4px;text-shadow:4px 0 #f6a5c4,-4px 0 #8fd3ff}93%{left:4px;text-shadow:-4px 0 #f6a5c4,4px 0 #8fd3ff}96%{left:-2px;text-shadow:2px 0 #f6a5c4,-2px 0 #8fd3ff}}
@@ -91,7 +134,7 @@ h1 span{color:#78a9d7}
 .foot{text-align:center;margin:28px auto 0;color:#8aa0b7;font:12px/1.7 Arial,sans-serif}
 .foot .tiny{font-size:18px;color:#8db4dc}
 @media(max-width:560px){main{padding-top:38px}.cards{grid-template-columns:1fr}.card{padding:19px}.card.navidad,.card.nuevo{padding-top:26px}}
-@media(prefers-reduced-motion:reduce){.flake,.spark,.dig,.card.nuevo:before,.card.mystery h2:before,.card.mystery h2:after,.card.mystery .countdown,.card.mystery .number,.card.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.flake,.spark,.petalo,.shuriken,.lunita,.estrella,.fugaz,.dig,.card.nuevo:before,.card.mystery h2:before,.card.mystery h2:after,.card.mystery .countdown,.card.mystery .number,.card.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
 </style>
 </head>
 <body>
@@ -110,14 +153,14 @@ h1 span{color:#78a9d7}
    - La carta misteriosa muestra signos de pregunta hasta que
      llegue su fecha. Al abrirse se revela con "tituloReal" y
      "etiquetaReal".
-   - "tema" ("navidad" o "nuevo") activa el diseño especial.
+   - "tema" ("ninja", "luna", "navidad" o "nuevo") activa el diseño especial.
    - Para cambiar una carta, reemplazá su PDF en la carpeta
      "cartas", conservando exactamente el nombre del archivo.
    Horario: Costa Rica (UTC-6).
    ========================================================== */
 const cartas = [
-  {numero:"21/10", titulo:"La primera carta", fecha:"2026-12-19T00:02:00-06:00", etiqueta:"19 DE DICIEMBRE", archivo:"cartas/carta-1-m4v8q.pdf"},
-  {numero:"21/11", titulo:"La segunda carta", fecha:"2026-12-20T00:02:00-06:00", etiqueta:"20 DE DICIEMBRE", archivo:"cartas/carta-2-t9k3x.pdf"},
+  {numero:"21/10", titulo:"La primera carta", fecha:"2026-12-19T00:02:00-06:00", etiqueta:"19 DE DICIEMBRE", tema:"ninja", icono:"🥷", adorno:"🌸 ⛩️ 🌸", archivo:"cartas/carta-1-m4v8q.pdf"},
+  {numero:"21/11", titulo:"La segunda carta", fecha:"2026-12-20T00:02:00-06:00", etiqueta:"20 DE DICIEMBRE", tema:"luna", icono:"🌙", adorno:"✧ 🌙 ✧", archivo:"cartas/carta-2-t9k3x.pdf"},
   {numero:"21/12", titulo:"La tercera carta", fecha:"2026-12-21T00:02:00-06:00", etiqueta:"21 DE DICIEMBRE", archivo:"cartas/carta-3-h7w2p.pdf"},
   {numero:"? ? ?", titulo:"¿?¿?¿?", fecha:"2026-12-23T00:02:00-06:00", etiqueta:"?? DE ????????",
    misteriosa:true, tituloReal:"Una sorpresa extra", etiquetaReal:"23 DE DICIEMBRE · BONUS", archivo:"cartas/bonus-r5n6d.pdf"},
@@ -179,6 +222,43 @@ function crearDeco(tema){
       s.style.animationDelay = (-rnd(0,4.5))+"s";
       deco.appendChild(s);
     }
+  }
+  if(tema === "ninja"){
+    const sol = document.createElement("div"); sol.className = "solrojo"; deco.appendChild(sol);
+    [[10,14,22],[78,66,17]].forEach(([x,y,t])=>{
+      const k = document.createElement("span"); k.className = "shuriken";
+      k.style.cssText = `left:${x}px;top:${y}px;width:${t}px;height:${t}px`;
+      if(x>50){ k.style.left = "auto"; k.style.right = "14px"; k.style.top = "auto"; k.style.bottom = "16px"; }
+      deco.appendChild(k);
+    });
+    for(let i=0;i<14;i++){
+      const f = document.createElement("span");
+      f.className = "petalo";
+      const w = rnd(8,14);
+      f.style.width = w+"px"; f.style.height = (w*.75)+"px";
+      f.style.background = i%2 ? "#f4a3a8" : "#ea8792";
+      f.style.left = rnd(0,96)+"%";
+      f.style.animationDuration = rnd(8,15)+"s";
+      f.style.animationDelay = (-rnd(0,15))+"s";
+      f.style.setProperty("--dx", rnd(-30,30)+"px");
+      deco.appendChild(f);
+    }
+  }
+  if(tema === "luna"){
+    const m = document.createElement("div"); m.className = "lunita"; deco.appendChild(m);
+    for(let i=0;i<22;i++){
+      const e = document.createElement("span");
+      e.className = "estrella";
+      e.textContent = i%3===0 ? "✦" : "·";
+      e.style.left = rnd(2,94)+"%";
+      e.style.top = rnd(4,92)+"%";
+      e.style.fontSize = rnd(8,16)+"px";
+      e.style.animationDuration = rnd(2.2,5)+"s";
+      e.style.animationDelay = (-rnd(0,5))+"s";
+      deco.appendChild(e);
+    }
+    const g = document.createElement("span"); g.className = "fugaz";
+    g.style.left = "70%"; g.style.top = "30%"; deco.appendChild(g);
   }
   if(tema === "misteriosa"){
     deco.classList.add("glitchdeco");
