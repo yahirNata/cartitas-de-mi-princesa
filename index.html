@@ -135,6 +135,28 @@ h1 span{color:#78a9d7}
 .garabato{position:absolute;animation:garabato ease-in-out infinite;user-select:none}
 @keyframes garabato{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-8px) rotate(8deg)}}
 
+/* ---------- CARTA SECRETA: primero tapa blanca normal, al voltearla tono piel y máquina de escribir ---------- */
+.card.bonus.unlocked .envelope .heart{line-height:0}
+/* tapa (antes de tocar): blanca y normal */
+.card.bonus.porrevelar{background:rgba(255,255,255,.92);border:1px solid #b7d4ef}
+.card.porrevelar{cursor:pointer;animation:latido 2.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.card.porrevelar .envelope .heart{animation:flota 2s ease-in-out infinite}
+@keyframes latido{0%,100%{box-shadow:0 12px 35px rgba(74,119,163,.08)}50%{box-shadow:0 14px 42px rgba(224,64,42,.26)}}
+.action.tocar{cursor:pointer}
+/* carta revelada: tono piel, franja amarilla */
+.card.bonus.unlocked:not(.porrevelar){background:linear-gradient(140deg,#fde9dc 0%,#f6d2bb 60%,#eebfa4 100%);border:1px solid #d9a487;padding-left:36px;box-shadow:0 14px 36px rgba(190,120,80,.22)}
+.card.bonus.unlocked:not(.porrevelar):before{content:"";position:absolute;z-index:3;left:0;top:0;bottom:0;width:16px;background:radial-gradient(circle at 50% 50%,rgba(200,170,40,.35) 0 2px,transparent 3px) 0 0/16px 16px,linear-gradient(90deg,#f6e85c,#efdc4a);border-right:1px solid #d6c24a}
+.card.bonus.unlocked:not(.porrevelar) .number{font-family:"Courier New",Courier,monospace;color:#9a6246;font-weight:bold}
+.card.bonus.unlocked:not(.porrevelar) h2{font-family:"Courier New",Courier,monospace;font-weight:bold;font-size:19px;color:#4a3025}
+.card.bonus.unlocked:not(.porrevelar) .date{font-family:"Courier New",Courier,monospace;color:#9a6246}
+.card.bonus.unlocked:not(.porrevelar) .countdown{color:#7a5240}
+.card.bonus.unlocked:not(.porrevelar) .envelope{background:#f4cdb4;border-color:#d9a487}
+.card.bonus.unlocked:not(.porrevelar) .envelope:before,.card.bonus.unlocked:not(.porrevelar) .envelope:after{background:#fdeee4;border-color:#d9a487}
+.card.bonus.unlocked:not(.porrevelar) .action{background:#efc2a6;color:#6a3f2b}
+.card.bonus.unlocked:not(.porrevelar) .action:hover{background:#e6b18f}
+.card.girando{animation:voltear .7s ease-in-out}
+@keyframes voltear{0%{transform:perspective(700px) rotateY(0)}50%{transform:perspective(700px) rotateY(90deg)}100%{transform:perspective(700px) rotateY(0)}}
+
 /* ---------- MISTERIOSA: glitch suave sobre el fondo normal (solo esta carta) ---------- */
 .card.mystery .envelope .heart{font-size:28px;left:0;animation:flota 2.4s ease-in-out infinite,tiembla 3.4s steps(1) infinite}
 @keyframes tiembla{0%,88%,100%{left:0;text-shadow:0 1px #fff}90%{left:-4px;text-shadow:4px 0 #f6a5c4,-4px 0 #8fd3ff}93%{left:4px;text-shadow:-4px 0 #f6a5c4,4px 0 #8fd3ff}96%{left:-2px;text-shadow:2px 0 #f6a5c4,-2px 0 #8fd3ff}}
@@ -152,7 +174,7 @@ h1 span{color:#78a9d7}
 .foot{text-align:center;margin:28px auto 0;color:#8aa0b7;font:12px/1.7 Arial,sans-serif}
 .foot .tiny{font-size:18px;color:#8db4dc}
 @media(max-width:560px){main{padding-top:38px}.cards{grid-template-columns:1fr}.card{padding:19px}.card.navidad,.card.nuevo{padding-top:26px}}
-@media(prefers-reduced-motion:reduce){.flake,.spark,.garabato,.petalo,.shuriken,.lunita,.estrella,.fugaz,.dig,.card.nuevo:before,.card.mystery h2:before,.card.mystery h2:after,.card.mystery .countdown,.card.mystery .number,.card.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.card.porrevelar,.card.girando,.card.porrevelar .envelope .heart,.flake,.spark,.garabato,.petalo,.shuriken,.lunita,.estrella,.fugaz,.dig,.card.nuevo:before,.card.mystery h2:before,.card.mystery h2:after,.card.mystery .countdown,.card.mystery .number,.card.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
 </style>
 </head>
 <body>
@@ -181,7 +203,7 @@ const cartas = [
   {numero:"21/11", titulo:"La segunda carta", fecha:"2026-12-20T00:02:00-06:00", etiqueta:"20 DE DICIEMBRE", tema:"luna", icono:"🌙", adorno:"✧ 🌙 ✧", archivo:"cartas/carta-2-t9k3x.pdf"},
   {numero:"21/12", titulo:"La tercera carta", fecha:"2026-12-21T00:02:00-06:00", etiqueta:"21 DE DICIEMBRE", tema:"crayon", icono:"🦦", adorno:"🐭 ♡ 🦦", archivo:"cartas/carta-3-h7w2p.pdf"},
   {numero:"? ? ?", titulo:"¿?¿?¿?", fecha:"2026-12-23T00:02:00-06:00", etiqueta:"?? DE ????????",
-   misteriosa:true, tituloReal:"Una sorpresa extra", etiquetaReal:"23 DE DICIEMBRE · BONUS", archivo:"cartas/bonus-r5n6d.pdf"},
+   misteriosa:true, tituloReal:"La carta secreta", etiquetaReal:"23 DE DICIEMBRE · BONUS", archivo:"cartas/bonus-r5n6d.pdf"},
   {numero:"25/12", titulo:"La carta de Navidad", fecha:"2026-12-25T00:02:00-06:00", etiqueta:"25 DE DICIEMBRE · NAVIDAD",
    tema:"navidad", icono:"🎄", adorno:"🎄 ❄ 🎁 ❄ 🎄", archivo:"cartas/carta-4-c8j1z.pdf"},
   {numero:"01/01", titulo:"La carta de Año Nuevo", fecha:"2027-01-01T00:02:00-06:00", etiqueta:"1 DE ENERO · AÑO NUEVO",
@@ -336,25 +358,40 @@ const refs = cartas.map((c,i)=>{
 });
 
 /* Cada segundo solo se actualiza lo que cambia */
+const LOCK_ABIERTO = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e0402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.2"/><path d="M8 11V7.2A4 4 0 0 1 15.6 5.6"/><circle cx="12" cy="15.2" r="1.3" fill="#e0402a"/><path d="M12 16.5V18.4"/></svg>';
+const LOCK_CERRADO = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e0402a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="15.2" r="1.3" fill="#e0402a"/><path d="M12 16.5V18.4"/></svg>';
 function actualizar(){
   cartas.forEach((c,i)=>{
     const r = refs[i];
     const restante = tiempoRestante(c.fecha);
     const abierta = !restante;
     const oculta = !!(c.misteriosa && !abierta);
-    const estado = abierta ? "abierta" : (oculta ? "oculta" : "cerrada");
+    const porRevelar = !!(c.misteriosa && abierta && !r.revelada);
+    const estado = abierta ? (porRevelar ? "porRevelar" : "abierta") : (oculta ? "oculta" : "cerrada");
 
     if(estado !== r.estado){
       r.estado = estado;
       r.el.classList.toggle("unlocked", abierta);
       r.el.classList.toggle("mystery", oculta);
-      r.numero.textContent = c.misteriosa && abierta ? "✧ BONUS ✧" : c.numero;
-      r.heart.textContent = c.misteriosa ? (oculta ? "?" : "✦") : (c.icono || "♡");
-      r.titulo.textContent = oculta ? c.titulo : (c.tituloReal || c.titulo);
+      r.el.classList.toggle("porrevelar", porRevelar);
+      if(c.misteriosa){
+        if(porRevelar){ r.el.setAttribute("tabindex","0"); r.el.setAttribute("role","button"); r.el.setAttribute("aria-label","Toca para revelar la carta secreta"); }
+        else { r.el.removeAttribute("tabindex"); r.el.removeAttribute("role"); r.el.removeAttribute("aria-label"); }
+      }
+      const revelada = c.misteriosa && abierta && !porRevelar;
+      r.numero.textContent = revelada ? "✧ BONUS ✧" : c.numero;
+      if(revelada) r.heart.innerHTML = LOCK_ABIERTO;
+      else if(porRevelar) r.heart.innerHTML = LOCK_CERRADO;
+      else r.heart.textContent = c.misteriosa ? "?" : (c.icono || "♡");
+      const esconder = oculta || porRevelar;
+      r.titulo.textContent = esconder ? c.titulo : (c.tituloReal || c.titulo);
       r.titulo.dataset.text = r.titulo.textContent;
-      r.fecha.textContent = oculta ? c.etiqueta : (c.etiquetaReal || c.etiqueta);
+      r.fecha.textContent = esconder ? c.etiqueta : (c.etiquetaReal || c.etiqueta);
       r.tiempo = null;
-      if(abierta){
+      if(porRevelar){
+        r.cuenta.innerHTML = '<span>Ya se abrió… ¿te animas?</span>';
+        r.boton.innerHTML = '<span class="action tocar">Toca para revelar 🤍</span>';
+      }else if(abierta){
         r.cuenta.innerHTML = '<span>Este sobre ya está listo para ti</span>';
         r.boton.innerHTML = `<a class="action" href="${escapar(c.archivo)}" download>Descargar mi carta 💌</a>`;
       }else if(oculta){
@@ -373,6 +410,21 @@ function actualizar(){
 }
 actualizar();
 setInterval(actualizar,1000);
+
+/* La carta secreta se revela al tocarla */
+cartas.forEach((c,i)=>{
+  if(!c.misteriosa) return;
+  const r = refs[i];
+  const revelar = () => {
+    if(r.estado !== "porRevelar" || r.girando) return;
+    r.girando = true;
+    r.el.classList.add("girando");
+    setTimeout(()=>{ r.revelada = true; actualizar(); }, 350);
+    setTimeout(()=>{ r.el.classList.remove("girando"); r.girando = false; }, 750);
+  };
+  r.el.addEventListener("click", revelar);
+  r.el.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); revelar(); } });
+});
 
 /* Glitch de la carta misteriosa: textos que se desordenan y números que cambian */
 const POOL_GL = "0123456789#%?¿";
