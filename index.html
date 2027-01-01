@@ -57,20 +57,26 @@ h1 span{color:#78a9d7}
 .flake{position:absolute;top:-20px;color:#a9c9e8;animation:nieve linear infinite;will-change:transform;user-select:none}
 @keyframes nieve{0%{transform:translate(0,-20px) rotate(0deg)}50%{transform:translate(calc(var(--dx)*-1),180px) rotate(120deg)}100%{transform:translate(var(--dx),400px) rotate(240deg)}}
 
-/* ---------- AÑO NUEVO: destellos dorados ---------- */
-.card.nuevo{background:linear-gradient(160deg,#fffdf6 0%,#fdf6e3 60%,#f5ecd0 100%);border-color:#ead9a6;padding-top:30px}
-.card.nuevo:before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#e8cf86,#fff3c4,#d9b45a,#fff3c4,#e8cf86);background-size:200% 100%;animation:brillo 4s linear infinite}
+/* ---------- AÑO NUEVO: noche con fuegos artificiales, pasto y florecitas ---------- */
+.card.nuevo{background:linear-gradient(170deg,#181338 0%,#271c5e 55%,#43338a 100%);border-color:#5b4aa8;padding:32px 18px 50px;box-shadow:0 12px 38px rgba(40,25,110,.4)}
+.card.nuevo:before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,#ff9fc4,#ffd27a,#c9b3ff,#ffd27a,#ff9fc4);background-size:200% 100%;animation:brillo 5s linear infinite}
 @keyframes brillo{to{background-position:200% 0}}
-.card.nuevo .envelope{background:#fbf0cf;border-color:#e2cb86}
-.card.nuevo .envelope:before,.card.nuevo .envelope:after{background:#fffaea;border-color:#e2cb86}
-.card.nuevo .envelope .heart{color:#c99a2e;text-shadow:0 0 8px #fff3c4;font-size:26px}
-.card.nuevo .number{color:#b99a4e}
-.card.nuevo .date{color:#a58c55}
-.card.nuevo .time{color:#8a6a1c}
-.card.nuevo .adorno{color:#d2a940}
-.card.nuevo .action{background:#f9ecc2;color:#7d5f14}
-.card.nuevo .action:hover{background:#f3dfa2}
-.card.nuevo.unlocked{border-color:#dcc27a;box-shadow:0 14px 38px rgba(201,154,46,.2)}
+.card.nuevo .number{color:#f0b9d6}
+.card.nuevo h2{color:#fff;font-style:italic;text-shadow:0 0 14px rgba(255,190,220,.35)}
+.card.nuevo .date{color:#d9c8f0}
+.card.nuevo .countdown{color:#d2c5ee}
+.card.nuevo .time{color:#ffe0a3;text-shadow:0 0 10px rgba(255,200,120,.45)}
+.card.nuevo .envelope{background:#352a72;border-color:#7a66c9}
+.card.nuevo .envelope:before,.card.nuevo .envelope:after{background:#45378c;border-color:#7a66c9}
+.card.nuevo .envelope .heart{font-size:26px;text-shadow:none}
+.card.nuevo .adorno{color:#ffd9a8}
+.card.nuevo .action{background:#f7c9dc;color:#5a2a4a}
+.card.nuevo .action:hover{background:#f2b3cd}
+.card.nuevo.unlocked{border-color:#9a85e6;box-shadow:0 14px 42px rgba(130,95,230,.45)}
+.fuego{position:absolute;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--c);opacity:0;transform:scale(0);animation:estallar 3.8s ease-out infinite;box-shadow:0 -24px var(--c),17px -17px var(--c),24px 0 var(--c),17px 17px var(--c),0 24px var(--c),-17px 17px var(--c),-24px 0 var(--c),-17px -17px var(--c),0 -13px var(--c),9px -9px var(--c),13px 0 var(--c),9px 9px var(--c),0 13px var(--c),-9px 9px var(--c),-13px 0 var(--c),-9px -9px var(--c)}
+@keyframes estallar{0%{transform:scale(0);opacity:0}8%{opacity:1}55%{transform:scale(var(--s));opacity:1}100%{transform:scale(calc(var(--s)*1.3));opacity:0}}
+.pasto{position:absolute;left:0;right:0;bottom:0;height:36px;border-radius:50% 50% 0 0/14px 14px 0 0;background:radial-gradient(circle at 20% 60%,#f2b84b 0 2px,transparent 3px) 0 0/70px 36px repeat-x,radial-gradient(circle at 55% 40%,#f2b84b 0 2px,transparent 3px) 0 0/90px 36px repeat-x,radial-gradient(circle at 85% 65%,#f7d06a 0 2px,transparent 3px) 0 0/60px 36px repeat-x,linear-gradient(180deg,#27402c,#162a1c) no-repeat}
+.parejita{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:20px;letter-spacing:-2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .spark{position:absolute;color:#d8b04a;text-shadow:0 0 6px #fff1b8;opacity:0;animation:destello ease-in-out infinite;user-select:none}
 @keyframes destello{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 
@@ -204,7 +210,7 @@ h1 span{color:#78a9d7}
 .foot{text-align:center;margin:28px auto 0;color:#8aa0b7;font:12px/1.7 Arial,sans-serif}
 .foot .tiny{font-size:18px;color:#8db4dc}
 @media(max-width:560px){main{padding-top:38px}.cards{grid-template-columns:1fr}.card{padding:19px}.card.navidad,.card.nuevo{padding-top:26px}}
-@media(prefers-reduced-motion:reduce){.vinilo,.nota,.modal-disco.abierto,.panel-disco,.card.porrevelar,.card.girando,.card.porrevelar .envelope .heart,.flake,.spark,.garabato,.petalo,.shuriken,.lunita,.estrella,.fugaz,.dig,.card.nuevo:before,.card.mystery h2:before,.card.mystery h2:after,.card.mystery .countdown,.card.mystery .number,.card.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.fuego,.vinilo,.nota,.modal-disco.abierto,.panel-disco,.card.porrevelar,.card.girando,.card.porrevelar .envelope .heart,.flake,.spark,.garabato,.petalo,.shuriken,.lunita,.estrella,.fugaz,.dig,.card.nuevo:before,.card.mystery h2:before,.card.mystery h2:after,.card.mystery .countdown,.card.mystery .number,.card.mystery .envelope .heart{animation:none}.spark{opacity:.7}}
 </style>
 </head>
 <body>
@@ -246,15 +252,15 @@ h1 span{color:#78a9d7}
    Horario: Costa Rica (UTC-6).
    ========================================================== */
 const cartas = [
-  {numero:"21/10", titulo:"La primera carta", fecha:"2026-12-19T00:02:00-06:00", etiqueta:"19 DE DICIEMBRE", tema:"ninja", icono:"🥷", adorno:"🌸 ⛩️ 🌸", archivo:"cartas/carta-1-m4v8q.pdf"},
-  {numero:"21/11", titulo:"La segunda carta", fecha:"2026-12-20T00:02:00-06:00", etiqueta:"20 DE DICIEMBRE", tema:"luna", icono:"🌙", adorno:"✧ 🌙 ✧", archivo:"cartas/carta-2-t9k3x.pdf"},
-  {numero:"21/12", titulo:"La tercera carta", fecha:"2026-12-21T00:02:00-06:00", etiqueta:"21 DE DICIEMBRE", tema:"crayon", icono:"🦦", adorno:"🐭 ♡ 🦦", archivo:"cartas/carta-3-h7w2p.pdf"},
-  {numero:"? ? ?", titulo:"¿?¿?¿?", fecha:"2026-12-23T00:02:00-06:00", etiqueta:"?? DE ????????",
+  {numero:"21/10", titulo:"La primera carta", fecha:"2026-12-19T00:00:00-06:00", etiqueta:"19 DE DICIEMBRE", tema:"ninja", icono:"🥷", adorno:"🌸 ⛩️ 🌸", archivo:"cartas/carta-1-m4v8q.pdf"},
+  {numero:"21/11", titulo:"La segunda carta", fecha:"2026-12-20T00:00:00-06:00", etiqueta:"20 DE DICIEMBRE", tema:"luna", icono:"🌙", adorno:"✧ 🌙 ✧", archivo:"cartas/carta-2-t9k3x.pdf"},
+  {numero:"21/12", titulo:"La tercera carta", fecha:"2026-12-21T00:00:00-06:00", etiqueta:"21 DE DICIEMBRE", tema:"crayon", icono:"🦦", adorno:"🐭 ♡ 🦦", archivo:"cartas/carta-3-h7w2p.pdf"},
+  {numero:"? ? ?", titulo:"¿?¿?¿?", fecha:"2026-12-23T00:00:00-06:00", etiqueta:"?? DE ????????",
    misteriosa:true, tituloReal:"La carta secreta", etiquetaReal:"23 DE DICIEMBRE · BONUS", archivo:"cartas/bonus-r5n6d.pdf"},
-  {numero:"25/12", titulo:"La carta de Navidad", fecha:"2026-12-25T00:02:00-06:00", etiqueta:"25 DE DICIEMBRE · NAVIDAD",
+  {numero:"25/12", titulo:"La carta de Navidad", fecha:"2026-12-25T00:00:00-06:00", etiqueta:"25 DE DICIEMBRE · NAVIDAD",
    tema:"navidad", icono:"🎄", adorno:"🎄 ❄ 🎁 ❄ 🎄", archivo:"cartas/carta-4-c8j1z.pdf"},
-  {numero:"01/01", titulo:"La carta de Año Nuevo", fecha:"2027-01-01T00:02:00-06:00", etiqueta:"1 DE ENERO · AÑO NUEVO",
-   tema:"nuevo", icono:"✦", adorno:"✧ ✦ ✧ ✦ ✧", archivo:"cartas/carta-5-y3b7f.pdf"}
+  {numero:"01/01", titulo:"La carta de Año Nuevo", fecha:"2027-01-01T00:00:00-06:00", etiqueta:"1 DE ENERO · AÑO NUEVO",
+   tema:"nuevo", icono:"🎆", adorno:"✧ 🎆 ✧", archivo:"cartas/carta-5-y3b7f.pdf"}
 ];
 
 const contenedor = document.getElementById("cards");
@@ -298,6 +304,14 @@ function crearDeco(tema){
     }
   }
   if(tema === "nuevo"){
+    [["#ff9fc4",24,20,1.1,0],["#ffd27a",76,32,.9,-1.4],["#c9b3ff",50,11,.75,-2.6]].forEach(([c,x,y,sc,d])=>{
+      const f = document.createElement("span");
+      f.className = "fuego";
+      f.style.cssText = `left:${x}%;top:${y}%;--c:${c};--s:${sc};animation-delay:${d}s`;
+      deco.appendChild(f);
+    });
+    const pasto = document.createElement("div"); pasto.className = "pasto"; deco.appendChild(pasto);
+    const par = document.createElement("div"); par.className = "parejita"; par.textContent = "🦦🐭"; deco.appendChild(par);
     for(let i=0;i<16;i++){
       const s = document.createElement("span");
       s.className = "spark";
